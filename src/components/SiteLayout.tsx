@@ -18,7 +18,7 @@ export function SiteLayout() {
       <header className="sticky top-0 z-50 bg-background/85 backdrop-blur border-b border-border">
         <div className="mx-auto max-w-7xl px-6 py-3 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3">
-            <img src={logo} alt="JessicaHelen The Salon" className="h-12 w-auto" />
+            <img src={logo} alt="JessicaHelen The Salon" className="h-16 md:h-20 w-auto" />
           </Link>
           <nav className="hidden md:flex items-center gap-8">
             {nav.map((n) => (
@@ -83,7 +83,7 @@ export function SiteLayout() {
       <footer className="mt-24 border-t border-border bg-muted/40">
         <div className="mx-auto max-w-7xl px-6 py-14 grid gap-10 md:grid-cols-3">
           <div>
-            <img src={logo} alt="JessicaHelen The Salon" className="h-14 w-auto" />
+            <img src={logo} alt="JessicaHelen The Salon" className="h-20 w-auto" />
             <p className="mt-4 text-sm text-muted-foreground max-w-xs">
               A journey to healthy hair. Specializing in braids, twists & natural hair care.
             </p>

@@ -1,8 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import hero from "@/assets/hero.jpg";
-import p1 from "@/assets/portfolio-1.jpg";
-import p2 from "@/assets/portfolio-2.jpg";
-import p3 from "@/assets/portfolio-3.jpg";
+import { heroImage, portfolioImages } from "@/data/portfolio";
 import { Sparkles, Heart, Scissors } from "lucide-react";
 
 export const Route = createFileRoute("/")({
@@ -19,9 +16,9 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
+  const teasers = [portfolioImages[0], portfolioImages[10], portfolioImages[12]];
   return (
     <>
-      {/* Hero */}
       <section className="relative overflow-hidden">
         <div className="mx-auto max-w-7xl px-6 pt-16 pb-20 md:pt-24 md:pb-32 grid lg:grid-cols-2 gap-12 items-center">
           <div>
@@ -56,17 +53,14 @@ function Home() {
           <div className="relative">
             <div className="absolute -inset-6 rounded-3xl opacity-30 blur-2xl" style={{ background: "var(--gradient-brand)" }} />
             <img
-              src={hero}
-              alt="Elegant braided hairstyle by JessicaHelen"
-              width={1600}
-              height={1200}
+              src={heroImage}
+              alt="Hairstyling work by JessicaHelen"
               className="relative rounded-3xl object-cover w-full aspect-[4/5] shadow-[var(--shadow-elegant)]"
             />
           </div>
         </div>
       </section>
 
-      {/* Values */}
       <section className="border-y border-border bg-muted/40">
         <div className="mx-auto max-w-7xl px-6 py-16 grid md:grid-cols-3 gap-8">
           {[
@@ -87,7 +81,6 @@ function Home() {
         </div>
       </section>
 
-      {/* Portfolio teaser */}
       <section className="mx-auto max-w-7xl px-6 py-24">
         <div className="flex items-end justify-between mb-10">
           <div>
@@ -99,14 +92,18 @@ function Home() {
           </Link>
         </div>
         <div className="grid sm:grid-cols-3 gap-4">
-          {[p1, p2, p3].map((src, i) => (
-            <img key={i} src={src} alt="" loading="lazy" width={800} height={1024}
-              className="rounded-2xl object-cover w-full aspect-[4/5] hover:scale-[1.02] transition-transform" />
+          {teasers.map((img, i) => (
+            <figure key={i} className="relative overflow-hidden rounded-2xl bg-muted">
+              <img src={img.src} alt={img.label} loading="lazy"
+                className="object-cover w-full aspect-[4/5] hover:scale-[1.02] transition-transform" />
+              <figcaption className="absolute inset-x-0 bottom-0 p-3 text-xs uppercase tracking-widest text-primary-foreground bg-gradient-to-t from-black/60 to-transparent">
+                {img.label}
+              </figcaption>
+            </figure>
           ))}
         </div>
       </section>
 
-      {/* CTA */}
       <section className="mx-auto max-w-7xl px-6 pb-24">
         <div className="rounded-3xl p-10 md:p-16 text-center text-primary-foreground" style={{ background: "var(--gradient-brand)" }}>
           <h2 className="text-4xl md:text-5xl">Ready for your transformation?</h2>
