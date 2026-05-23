@@ -88,25 +88,27 @@ function Services() {
               {cat.items.map((i) => (
                 <div
                   key={i.name}
-                  className="group rounded-2xl border border-border bg-card p-6 flex items-start justify-between gap-6 hover:shadow-[var(--shadow-elegant)] hover:-translate-y-0.5 transition"
+                  className="group relative rounded-2xl border border-border/60 bg-card p-7 flex items-start justify-between gap-6 overflow-hidden hover:border-primary/40 hover:shadow-[var(--shadow-elegant)] hover:-translate-y-1 transition-all duration-300"
                 >
+                  <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-secondary to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
                   <div>
-                    <h3 className="text-xl">{i.name}</h3>
-                    <p className="text-sm text-muted-foreground mt-1">{i.time}</p>
+                    <h3 className="text-2xl">{i.name}</h3>
+                    <p className="text-xs uppercase tracking-widest text-muted-foreground mt-2">{i.time}</p>
                   </div>
                   <div className="text-right">
-                    <div className="text-2xl text-primary font-medium">{i.price}</div>
+                    <div className="text-3xl gradient-text font-serif">{i.price}</div>
                     <a
                       href="https://book.glossgenius.com/"
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-2 inline-block text-xs uppercase tracking-widest text-secondary-foreground hover:text-primary"
+                      className="mt-3 inline-block text-[0.65rem] uppercase tracking-[0.25em] text-primary hover:text-secondary transition-colors"
                     >
                       Book →
                     </a>
                   </div>
                 </div>
               ))}
+
             </div>
           </div>
         ))}
