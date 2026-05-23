@@ -40,7 +40,10 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
         <h1 className="text-xl font-semibold">Something went wrong</h1>
         <p className="mt-2 text-sm text-muted-foreground">Please try again.</p>
         <button
-          onClick={() => { router.invalidate(); reset(); }}
+          onClick={() => {
+            router.invalidate();
+            reset();
+          }}
           className="mt-6 inline-flex items-center rounded-full bg-primary px-5 py-2.5 text-sm text-primary-foreground"
         >
           Try again
@@ -56,21 +59,40 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "JessicaHelen Salon | Health & Beauty in Oakbrook Terrace, IL" },
-      { name: "description", content: "JessicaHelen The Salon — braids, twists & natural hair care in Oakbrook Terrace, IL. A journey to healthy hair." },
-      { property: "og:title", content: "JessicaHelen Salon | Health & Beauty in Oakbrook Terrace, IL" },
-      { property: "og:description", content: "JessicaHelen The Salon — braids, twists & natural hair care in Oakbrook Terrace, IL. A journey to healthy hair." },
+      {
+        name: "description",
+        content:
+          "JessicaHelen The Salon — braids, twists & natural hair care in Oakbrook Terrace, IL. A journey to healthy hair.",
+      },
+      {
+        property: "og:title",
+        content: "JessicaHelen Salon | Health & Beauty in Oakbrook Terrace, IL",
+      },
+      {
+        property: "og:description",
+        content:
+          "JessicaHelen The Salon — braids, twists & natural hair care in Oakbrook Terrace, IL. A journey to healthy hair.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "JessicaHelen Salon | Health & Beauty in Oakbrook Terrace, IL" },
-      { name: "twitter:description", content: "JessicaHelen The Salon — braids, twists & natural hair care in Oakbrook Terrace, IL. A journey to healthy hair." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d00eba0a-d371-4b3a-8ff8-20ebe6d9474b/id-preview-d09e4c1e--8203a3c3-29f3-4396-a305-67789fe291cb.lovable.app-1779567907530.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/d00eba0a-d371-4b3a-8ff8-20ebe6d9474b/id-preview-d09e4c1e--8203a3c3-29f3-4396-a305-67789fe291cb.lovable.app-1779567907530.png" },
+      {
+        name: "twitter:title",
+        content: "JessicaHelen Salon | Health & Beauty in Oakbrook Terrace, IL",
+      },
+      {
+        name: "twitter:description",
+        content:
+          "JessicaHelen The Salon — braids, twists & natural hair care in Oakbrook Terrace, IL. A journey to healthy hair.",
+      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
