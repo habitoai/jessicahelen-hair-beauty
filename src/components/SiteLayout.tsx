@@ -15,11 +15,12 @@ export function SiteLayout() {
   const [open, setOpen] = useState(false);
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <header className="sticky top-0 z-50 bg-background/85 backdrop-blur border-b border-border">
-        <div className="mx-auto max-w-7xl px-6 py-3 flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-3">
-            <img src={logo} alt="JessicaHelen The Salon" className="h-16 md:h-20 w-auto" />
+      <header className="sticky top-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border/60">
+        <div className="mx-auto max-w-7xl px-6 py-2 flex items-center justify-between">
+          <Link to="/" className="flex items-center gap-3 py-1">
+            <img src={logo} alt="JessicaHelen The Salon" className="h-20 md:h-28 w-auto drop-shadow-sm" />
           </Link>
+
           <nav className="hidden md:flex items-center gap-8">
             {nav.map((n) => (
               <Link
@@ -83,7 +84,7 @@ export function SiteLayout() {
       <footer className="mt-24 border-t border-border bg-muted/40">
         <div className="mx-auto max-w-7xl px-6 py-14 grid gap-10 md:grid-cols-3">
           <div>
-            <img src={logo} alt="JessicaHelen The Salon" className="h-20 w-auto" />
+            <img src={logo} alt="JessicaHelen The Salon" className="h-24 w-auto" />
             <p className="mt-4 text-sm text-muted-foreground max-w-xs">
               A journey to healthy hair. Specializing in braids, twists & natural hair care.
             </p>
