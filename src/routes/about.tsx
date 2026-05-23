@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import about from "@/assets/about.jpg";
+import { aboutImage as about } from "@/data/portfolio";
 import { Check } from "lucide-react";
 
 export const Route = createFileRoute("/about")({
@@ -65,11 +65,9 @@ function About() {
           <div className="absolute -inset-6 rounded-3xl opacity-25 blur-2xl" style={{ background: "var(--gradient-brand)" }} />
           <img
             src={about}
-            alt="Inside JessicaHelen The Salon"
-            width={1400}
-            height={1000}
+            alt="Styling work by JessicaHelen"
             loading="lazy"
-            className="relative rounded-3xl object-cover w-full aspect-[4/3] shadow-[var(--shadow-elegant)]"
+            className="relative rounded-3xl object-cover w-full aspect-[4/5] shadow-[var(--shadow-elegant)]"
           />
         </div>
       </div>
